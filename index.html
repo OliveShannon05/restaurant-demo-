@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Maison | Fine Dining Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fcf9f5;
+      color: #2c2c2c;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; height: auto; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1, h2, h3, h4, h5 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: #2d2d2d;
+      margin-bottom: 0.5rem;
+    }
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: #c0392b;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ===== FADE-IN ANIMATION ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(252, 249, 245, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(192, 57, 43, 0.08);
+      transition: box-shadow 0.3s ease;
+    }
+    nav.scrolled { box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08); }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.8rem;
+      padding-bottom: 0.8rem;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #2d5016;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: #c0392b; }
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #444;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #c0392b;
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: #c0392b; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: #c0392b;
+      color: #fff !important;
+      padding: 0.65rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: background 0.3s ease, transform 0.3s ease !important;
+      border: none;
+      cursor: pointer;
+    }
+    .nav-cta:hover {
+      background: #a93226 !important;
+      transform: translateY(-2px);
+    }
+    .nav-cta::after { display: none !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 5px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      width: 26px;
+      height: 2.5px;
+      background: #2d2d2d;
+      border-radius: 2px;
+      transition: 0.3s ease;
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding-top: 80px;
+      background: linear-gradient(135deg, #fcf9f5 0%, #f5eee6 50%, #f0e6d8 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(192, 57, 43, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -20%;
+      left: -5%;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45, 80, 22, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(192, 57, 43, 0.1);
+      color: #c0392b;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(192, 57, 43, 0.2);
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      color: #2d2d2d;
+      margin-bottom: 1.2rem;
+      line-height: 1.1;
+    }
+    .hero h1 span { color: #c0392b; font-style: italic; }
+    .hero p {
+      font-size: 1.1rem;
+      color: #666;
+      max-width: 500px;
+      margin-bottom: 2rem;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .hero-cta-group { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .btn-primary {
+      background: #c0392b;
+      color: #fff;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-primary:hover {
+      background: #a93226;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(192, 57, 43, 0.25);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: #2d5016;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: 2px solid #2d5016;
+      cursor: pointer;
+      transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-secondary:hover {
+      background: #2d5016;
+      color: #fff;
+      transform: translateY(-3px);
+    }
+    .hero-info {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .hero-info-item { font-size: 0.9rem; color: #666; }
+    .hero-info-item strong { color: #2d2d2d; display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 1rem; }
+
+    /* Hero Image */
+    .hero-image-wrapper {
+      position: relative;
+    }
+    .hero-image {
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+      aspect-ratio: 4/5;
+      object-fit: cover;
+    }
+    .featured-badge {
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      background: #fff;
+      padding: 1.2rem 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid #c0392b;
+    }
+    .featured-badge h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1rem;
+      color: #2d2d2d;
+      margin-bottom: 0.2rem;
+    }
+    .featured-badge p {
+      font-size: 0.8rem;
+      color: #888;
+      margin: 0;
+    }
+    .featured-badge .price {
+      color: #c0392b;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    /* ===== SECTION COMMON ===== */
+    section { padding: 6rem 0; }
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 3.5rem;
+    }
+    .section-header p {
+      color: #777;
+      font-size: 1.05rem;
+      font-weight: 300;
+    }
+
+    /* ===== ABOUT ===== */
+    #about {
+      background: #fff;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-content h2 { margin-bottom: 1.5rem; }
+    .about-content p {
+      color: #666;
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+    .about-signature {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: #c0392b;
+      margin-top: 1.5rem;
+    }
+    .about-image {
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+      aspect-ratio: 4/5;
+      object-fit: cover;
+    }
+
+    /* ===== MENU ===== */
+    #menu { background: #fcf9f5; }
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .menu-tab {
+      padding: 0.7rem 1.8rem;
+      border-radius: 50px;
+      border: 1.5px solid #ddd;
+      background: transparent;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #666;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .menu-tab:hover { border-color: #c0392b; color: #c0392b; }
+    .menu-tab.active {
+      background: #c0392b;
+      border-color: #c0392b;
+      color: #fff;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .menu-category { display: none; }
+    .menu-category.active { display: block; }
+    .menu-item {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer;
+    }
+    .menu-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    }
+    .menu-item-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .menu-item-body {
+      padding: 1.5rem;
+    }
+    .menu-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.5rem;
+    }
+    .menu-item-header h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.15rem;
+      color: #2d2d2d;
+    }
+    .menu-item-header .price {
+      font-weight: 600;
+      color: #c0392b;
+      font-size: 1.1rem;
+    }
+    .menu-item-body p {
+      color: #888;
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* ===== GALLERY ===== */
+    #gallery { background: #fff; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .gallery-grid .gallery-item:first-child {
+      grid-column: 1 / 3;
+      grid-row: 1 / 3;
+    }
+    .gallery-item {
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover { transform: scale(1.02); }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 1;
+      transition: transform 0.6s ease;
+    }
+    .gallery-item:first-child img { aspect-ratio: auto; }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.1);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay span {
+      color: #fff;
+      font-size: 2rem;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(4px);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 16px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+      animation: lightboxIn 0.3s ease;
+    }
+    @keyframes lightboxIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+      color: #fff;
+      font-size: 2.5rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      opacity: 0.7;
+      transition: opacity 0.3s ease;
+    }
+    .lightbox-close:hover { opacity: 1; }
+
+    /* ===== RESERVATION ===== */
+    #reservation {
+      background: linear-gradient(135deg, #fcf9f5 0%, #f5eee6 100%);
+    }
+    .reservation-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .reservation-info h2 { margin-bottom: 1rem; }
+    .reservation-info p {
+      color: #666;
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .reservation-form {
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: 24px;
+      box-shadow: 0 16px 50px rgba(0, 0, 0, 0.06);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #555;
+      margin-bottom: 0.4rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: 1.5px solid #e8e0d8;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      color: #2d2d2d;
+      background: #fcf9f5;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #c0392b;
+      box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.1);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    .form-submit {
+      width: 100%;
+      padding: 1rem;
+      background: #c0392b;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    .form-submit:hover {
+      background: #a93226;
+      transform: translateY(-2px);
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    #testimonials { background: #fff; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .testimonial-card {
+      background: #fcf9f5;
+      padding: 2rem;
+      border-radius: 20px;
+      border: 1px solid rgba(192, 57, 43, 0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
+    }
+    .stars {
+      color: #e8b830;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+    .testimonial-card blockquote {
+      font-style: italic;
+      color: #555;
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+    .testimonial-author img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .testimonial-author h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1rem;
+      color: #2d2d2d;
+    }
+    .testimonial-author span {
+      font-size: 0.85rem;
+      color: #999;
+    }
+
+    /* ===== LOCATION ===== */
+    #location { background: #fcf9f5; }
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+    .location-details h2 { margin-bottom: 1.5rem; }
+    .location-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .location-icon {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      background: rgba(192, 57, 43, 0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c0392b;
+      font-size: 1.2rem;
+    }
+    .location-item h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1rem;
+      color: #2d2d2d;
+      margin-bottom: 0.2rem;
+    }
+    .location-item p {
+      color: #777;
+      font-size: 0.9rem;
+      font-weight: 300;
+    }
+    .hours-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.5rem 1.5rem;
+      margin-top: 1rem;
+    }
+    .hours-grid .day { font-weight: 500; color: #2d2d2d; }
+    .hours-grid .time { color: #777; font-weight: 300; }
+    .hours-grid .closed { color: #c0392b; font-weight: 500; }
+    .map-placeholder {
+      width: 100%;
+      height: 400px;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      background: #e8e8e0;
+      border: 1px solid #ddd;
+    }
+    .map-placeholder .map-header {
+      background: #fff;
+      padding: 0.8rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      border-bottom: 1px solid #e0e0e0;
+      font-size: 0.9rem;
+      color: #555;
+      font-weight: 500;
+    }
+    .map-placeholder .map-header svg { color: #c0392b; min-width: 18px; }
+    .map-placeholder .map-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: calc(100% - 52px);
+      gap: 0.8rem;
+      color: #888;
+      font-size: 0.9rem;
+      background: linear-gradient(135deg, #f0ede8 0%, #e8e4dd 50%, #ddd8d0 100%);
+      position: relative;
+    }
+    .map-placeholder .map-body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(192, 57, 43, 0.04) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(45, 80, 22, 0.04) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .map-placeholder .map-body .pin-icon {
+      width: 56px;
+      height: 56px;
+      background: #c0392b;
+      border-radius: 50% 50% 50% 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      transform: rotate(-45deg);
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 12px rgba(192, 57, 43, 0.3);
+    }
+    .map-placeholder .map-body .pin-icon svg { transform: rotate(45deg); }
+    .map-placeholder .map-body .map-label {
+      font-weight: 500;
+      color: #666;
+      position: relative;
+      z-index: 1;
+    }
+    .map-placeholder .map-body .map-address {
+      font-size: 0.85rem;
+      color: #999;
+      position: relative;
+      z-index: 1;
+    }
+    .map-placeholder .map-roads {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.06;
+    }
+    .map-placeholder .map-roads line {
+      stroke: #555;
+      stroke-width: 1.5;
+    }
+    .map-placeholder .map-roads circle { fill: #2d5016; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #2d2d2d;
+      color: #ccc;
+      padding: 4rem 0 1.5rem;
+    }
+    footer .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.8rem;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+    .footer-brand h3 span { color: #c0392b; }
+    .footer-brand p {
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .footer-col h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #fff;
+      font-size: 1.1rem;
+      margin-bottom: 1.2rem;
+    }
+    .footer-col a {
+      display: block;
+      color: #999;
+      font-size: 0.9rem;
+      font-weight: 300;
+      margin-bottom: 0.7rem;
+      transition: color 0.3s ease;
+    }
+    .footer-col a:hover { color: #c0392b; }
+    .footer-social {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid #555;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ccc;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      margin-bottom: 0;
+    }
+    .footer-social a:hover {
+      background: #c0392b;
+      border-color: #c0392b;
+      color: #fff;
+    }
+    .footer-bottom {
+      border-top: 1px solid #444;
+      padding-top: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #777;
+      font-weight: 300;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 992px) {
+      .hero .container { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .hero-cta-group { justify-content: center; }
+      .hero-info { justify-content: center; }
+      .hero-image-wrapper { max-width: 500px; margin: 0 auto; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-content { text-align: center; }
+      .reservation-wrapper { grid-template-columns: 1fr; gap: 3rem; }
+      .location-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .testimonials-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(252, 249, 245, 0.98); flex-direction: column; justify-content: center; align-items: center; gap: 2rem; backdrop-filter: blur(12px); z-index: -1; }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: 1.3rem; }
+      .hamburger { display: flex; z-index: 10; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid .gallery-item:first-child { grid-column: auto; grid-row: auto; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .featured-badge { position: static; margin-top: 1rem; }
+      section { padding: 4rem 0; }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav id="navbar">
+    <div class="container">
+      <a href="#" class="nav-logo">La <span>Maison</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">Our Story</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#location">Contact</a>
+        <a href="#reservation" class="nav-cta">Reserve a Table</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="fade-in">
+        <div class="hero-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Award-Winning Cuisine
+        </div>
+        <h1>An Unforgettable<br><span>Dining Experience</span></h1>
+        <p>Where Mediterranean tradition meets modern elegance. Exquisite flavors, hand-crafted dishes, and an ambiance that lingers long after your meal.</p>
+        <div class="hero-cta-group">
+          <a href="#reservation" class="btn-primary">
+            Reserve a Table
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#menu" class="btn-secondary">View Our Menu</a>
+        </div>
+        <div class="hero-info">
+          <div class="hero-info-item">
+            <strong>Open Daily</strong>
+            Mon–Sun: 11:30 AM – 10:00 PM
+          </div>
+          <div class="hero-info-item">
+            <strong>Location</strong>
+            128 Rue de la Cuisine, Paris
+          </div>
+        </div>
+      </div>
+      <div class="hero-image-wrapper fade-in">
+        <img
+          src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=600&fit=crop&crop=center"
+          alt="Elegant restaurant interior with warm lighting"
+          class="hero-image"
+          loading="lazy"
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content fade-in">
+          <span class="section-subtitle">Our Story</span>
+          <h2>The Legacy of<br>Mediterranean Flavors</h2>
+          <p>Founded in 2008 by Chef Antoine Laurent, La Maison brings the sun-drenched shores of the Mediterranean to the heart of Paris. Every dish is a story — of hand-picked herbs from the hills of Provence, of olive oil pressed at dawn, of generations-old recipes whispered from grandmother to grandchild.</p>
+          <p>We believe dining is not just about food; it is about connection. Our open kitchen invites you to witness the alchemy of our craft, while our sommelier curates a wine list that journeys across the old world and new.</p>
+          <p>At La Maison, every guest is family. Every meal, a celebration.</p>
+          <div class="about-signature">— Chef Antoine Laurent</div>
+        </div>
+        <img
+          src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80"
+          alt="Chef preparing a dish in the kitchen"
+          class="about-image fade-in"
+          loading="lazy"
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENU ===== -->
+  <section id="menu">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-subtitle">Our Menu</span>
+        <h2>Crafted with Passion,<br>Served with Pride</h2>
+        <p>Each dish is a symphony of seasonal ingredients, inspired by the Mediterranean coast.</p>
+      </div>
+      <div class="menu-tabs fade-in">
+        <button class="menu-tab active" data-category="appetizers">Appetizers</button>
+        <button class="menu-tab" data-category="mains">Main Courses</button>
+        <button class="menu-tab" data-category="desserts">Desserts</button>
+        <button class="menu-tab" data-category="drinks">Drinks</button>
+      </div>
+      <!-- Appetizers -->
+      <div class="menu-category active" id="appetizers">
+        <div class="menu-grid">
+          <div class="menu-item fade-in">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="Burrata Salad" class="menu-item-img" loading="lazy">
+            <div class="menu-item-body">
+              <div class="menu-item-header"><h4>Burrata Salad</h4><span class="price">$14</span></div>
+              <p>Creamy burrata, heirloom tomatoes, basil</p>
+            </div>
+          </div>
+          <div class="menu-item fade-in">
+            <img src="https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=600&q=80" alt="Calamari Fritti" class="menu-item-img" loading="lazy">
+            <div class="menu-item-body">
+              <div class="menu-item-header"><h4>Calamari Fritti</h4><span class="price">$16</span></div>
+              <p>Crispy calamari, lemon aioli</p>
+            </div>
+          </div>
+          <div class="menu-item fade-in">
+            <img src="https://images.unsplash.com/photo-1608897013039-887f21d8c804?w=600&q=80" alt="Truffle Mushroom Soup" class="menu-item-img" loading="lazy">
+            <div class="menu-item-body">
+              <div class="menu-item-header"><h4>Truffle Mushroom Soup</h4><span class="price">$12</span></div>
+              <p>Wild mushrooms, truffle oil</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Main Courses -->
+      <div class="menu-category" id="mains">
+        <div class="menu-grid">
+          <div class="menu-item fade-in">
+            <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&q=80" alt="Grilled Salmon" class="menu-item-img" loading="lazy">
+            <div class="menu-item-body">
+              <div class="menu-item-header"><h4>Grilled Salmon</h4><span class="price">$32</span></div>
+              <p>Lemon herb butter, seasonal vegetables</p>
+            </div>
+          </div>
+          <div class="menu-item fade-in">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Beef Tenderloin" class="menu-item-img" loading="lazy">
+            <div class="menu-item-body">
+              <div class="menu-item-header"><h4>Beef Tenderloin</h4><span class="price">$38</span></div>
+              <p>Red wine reduction, roasted potatoes</p>
+            </div>
+          </div>
+          <div class="menu-item fade-in">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Pesto Pasta" class="menu-item-img" loading="lazy">
+            <div class="menu-item-body">
+              <div class="menu-item-header"><h4>Pesto Pasta</h4><span class="price">$24</span></div>
+              <p>Fresh basil pesto, cherry tomatoes</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Desserts -->
+      <div class="menu-category" id="desserts">
+        <div class="menu-grid">
+          <div class="menu-item fade-in">
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80" alt="Crème Brûlée" class="menu-item-img" loading="lazy">
+            <div class="menu-item-body">
+              <div class="menu-item-header"><h4>Crème Brûlée</h4><span class="price">$10</span></div>
+              <p>Vanilla bean, caramelized sugar</p>
+            </div>
+          </div>
+          <div class="menu-item fade-in">
+            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80" alt="Chocolate Lava Cake" class="menu-item-img" loading="lazy">
+            <div class="menu-item-body">
+              <div class="menu-item-header"><h4>Chocolate Lava Cake</h4><span class="price">$12</span></div>
+              <p>Warm chocolate, vanilla ice cream</p>
+            </div>
+          </div>
+          <div class="menu-item fade-in">
+            <img src="https://images.unsplash.com/photo-1562007908-17c67e878c88?w=600&q=80" alt="Tiramisu" class="menu-item-img" loading="lazy">
+            <div class="menu-item-body">
+              <div class="menu-item-header"><h4>Tiramisu</h4><span class="price">$10</span></div>
+              <p>Coffee-soaked ladyfingers, mascarpone</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Drinks -->
+      <div class="menu-category" id="drinks">
+        <div class="menu-grid">
+          <div class="menu-item fade-in">
+            <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=600&q=80" alt="Fresh Lemonade" class="menu-item-img" loading="lazy">
+            <div class="menu-item-body">
+              <div class="menu-item-header"><h4>Fresh Lemonade</h4><span class="price">$6</span></div>
+              <p>House-made, mint</p>
+            </div>
+          </div>
+          <div class="menu-item fade-in">
+            <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80" alt="Espresso" class="menu-item-img" loading="lazy">
+            <div class="menu-item-body">
+              <div class="menu-item-header"><h4>Espresso</h4><span class="price">$5</span></div>
+              <p>Rich Italian roast</p>
+            </div>
+          </div>
+          <div class="menu-item fade-in">
+            <img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=600&q=80" alt="Wine Selection" class="menu-item-img" loading="lazy">
+            <div class="menu-item-body">
+              <div class="menu-item-header"><h4>Wine Selection</h4><span class="price">Market Price</span></div>
+              <p>Ask your server</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-subtitle">Gallery</span>
+        <h2>Our Ambience &amp; Cuisine</h2>
+        <p>Step inside La Maison — where every corner tells a story.</p>
+      </div>
+      <div class="gallery-grid fade-in">
+        <div class="gallery-item" data-img="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1200&q=80">
+          <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600&h=400&fit=crop&crop=center" alt="Elegant restaurant interior with warm lighting" loading="lazy">
+          <div class="gallery-overlay"><span>+</span></div>
+        </div>
+        <div class="gallery-item" data-img="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=80">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&h=400&fit=crop&crop=center" alt="Chef preparing a dish" loading="lazy">
+          <div class="gallery-overlay"><span>+</span></div>
+        </div>
+        <div class="gallery-item" data-img="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1200&q=80">
+          <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=600&h=400&fit=crop&crop=center" alt="Restaurant bar and ambience" loading="lazy">
+          <div class="gallery-overlay"><span>+</span></div>
+        </div>
+        <div class="gallery-item" data-img="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&h=400&fit=crop&crop=center" alt="Beautifully plated dish" loading="lazy">
+          <div class="gallery-overlay"><span>+</span></div>
+        </div>
+        <div class="gallery-item" data-img="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=1200&q=80">
+          <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=600&h=400&fit=crop&crop=center" alt="Cozy dining area" loading="lazy">
+          <div class="gallery-overlay"><span>+</span></div>
+        </div>
+        <div class="gallery-item" data-img="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=400&fit=crop&crop=center" alt="Elegant restaurant interior" loading="lazy">
+          <div class="gallery-overlay"><span>+</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <img src="" alt="Enlarged view" id="lightboxImg">
+  </div>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-subtitle">Testimonials</span>
+        <h2>What Our Guests Say</h2>
+        <p>We let our food — and our guests — do the talking.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-in">
+          <div class="stars">★★★★★</div>
+          <blockquote>"An absolutely sublime experience. The tasting menu with wine pairing was a journey through the Mediterranean. Chef Laurent himself came to our table. Unforgettable."</blockquote>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Sophie" loading="lazy">
+            <div>
+              <h4>Sophie Moreau</h4>
+              <span>Food Critic, Le Figaro</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="stars">★★★★★</div>
+          <blockquote>"We celebrated our anniversary here and it was perfect. The staff anticipated our every need, and the filet mignon was the best I have ever had. Will return every year."</blockquote>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="James" loading="lazy">
+            <div>
+              <h4>James Whitfield</h4>
+              <span>Regular Guest</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="stars">★★★★★</div>
+          <blockquote>"La Maison redefines Parisian dining. The crème brûlée is otherworldly — perfectly torched, silky custard. The wine list is exceptional. A true gem in the 7th arrondissement."</blockquote>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Elena" loading="lazy">
+            <div>
+              <h4>Elena Rossi</h4>
+              <span>Travel &amp; Food Blogger</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESERVATION ===== -->
+  <section id="reservation">
+    <div class="container">
+      <div class="reservation-wrapper">
+        <div class="reservation-info fade-in">
+          <span class="section-subtitle">Reservations</span>
+          <h2>Book Your Table</h2>
+          <p>Reserve your experience at La Maison. Whether it is an intimate dinner for two, a family celebration, or a business gathering, we look forward to welcoming you.</p>
+          <p>For parties larger than 8 guests, please call us directly at <strong>+33 1 23 45 67 89</strong>.</p>
+          <div class="location-item" style="margin-top:2rem;">
+            <div class="location-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zM12 11.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div>
+              <h4>Address</h4>
+              <p>128 Rue de la Cuisine, 75007 Paris, France</p>
+            </div>
+          </div>
+        </div>
+        <form class="reservation-form fade-in" id="reservationForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="resName">Full Name</label>
+              <input type="text" id="resName" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <label for="resEmail">Email</label>
+              <input type="email" id="resEmail" placeholder="your@email.com" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="resPhone">Phone</label>
+              <input type="tel" id="resPhone" placeholder="+33 6 12 34 56 78" required>
+            </div>
+            <div class="form-group">
+              <label for="resGuests">Guests</label>
+              <select id="resGuests" required>
+                <option value="">Select</option>
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+                <option value="6">6 Guests</option>
+                <option value="7">7 Guests</option>
+                <option value="8">8 Guests</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="resDate">Date</label>
+              <input type="date" id="resDate" required>
+            </div>
+            <div class="form-group">
+              <label for="resTime">Time</label>
+              <input type="time" id="resTime" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="resRequests">Special Requests</label>
+            <textarea id="resRequests" placeholder="Allergies, dietary preferences, celebrations..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Confirm Reservation</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOCATION ===== -->
+  <section id="location">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-subtitle">Visit Us</span>
+        <h2>Find La Maison</h2>
+        <p>We are located in the heart of the 7th arrondissement, steps from the Eiffel Tower.</p>
+      </div>
+      <div class="location-grid">
+        <div class="location-details fade-in">
+          <div class="location-item">
+            <div class="location-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <h4>Address</h4>
+              <p>128 Rue de la Cuisine, 75007 Paris</p>
+            </div>
+          </div>
+          <div class="location-item">
+            <div class="location-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <h4>Phone</h4>
+              <p>+33 1 23 45 67 89</p>
+            </div>
+          </div>
+          <div class="location-item">
+            <div class="location-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <h4>Email</h4>
+              <p>reservations@lamaison.fr</p>
+            </div>
+          </div>
+          <div style="margin-top:2rem;">
+            <h3 style="font-family:'Playfair Display',Georgia,serif;font-size:1.3rem;margin-bottom:1rem;color:#2d2d2d;">Opening Hours</h3>
+            <div class="hours-grid">
+              <span class="day">Monday – Thursday</span><span class="time">11:30 AM – 10:00 PM</span>
+              <span class="day">Friday – Saturday</span><span class="time">11:30 AM – 11:00 PM</span>
+              <span class="day">Sunday</span><span class="time">10:00 AM – 9:00 PM</span>
+              <span class="day">Holidays</span><span class="time closed">Closed</span>
+            </div>
+          </div>
+        </div>
+        <div class="map-placeholder fade-in">
+          <div class="map-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>128 Rue de la Cuisine, 75007 Paris</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:auto;"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="map-body">
+            <svg class="map-roads" width="100%" height="100%" viewBox="0 0 400 300">
+              <line x1="0" y1="100" x2="400" y2="100"/>
+              <line x1="0" y1="200" x2="400" y2="200"/>
+              <line x1="100" y1="0" x2="100" y2="300"/>
+              <line x1="250" y1="0" x2="250" y2="300"/>
+              <line x1="180" y1="0" x2="180" y2="300"/>
+              <circle cx="200" cy="150" r="30" fill="none" stroke="#2d5016" stroke-width="2"/>
+              <circle cx="200" cy="150" r="8" fill="#2d5016"/>
+            </svg>
+            <div class="pin-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3" fill="#c0392b" stroke="white" stroke-width="1.5"/></svg>
+            </div>
+            <span class="map-label">La Maison Restaurant</span>
+            <span class="map-address">128 Rue de la Cuisine, 75007 Paris</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>La <span>Maison</span></h3>
+          <p>An unforgettable dining experience in the heart of Paris. Where Mediterranean tradition meets modern elegance.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <a href="#" aria-label="Twitter">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+            </a>
+            <a href="#" aria-label="TripAdvisor">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l4-4 4 4"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="#about">Our Story</a>
+          <a href="#menu">Menu</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#testimonials">Reviews</a>
+          <a href="#location">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Menu</h4>
+          <a href="#menu">Appetizers</a>
+          <a href="#menu">Main Courses</a>
+          <a href="#menu">Desserts</a>
+          <a href="#menu">Drinks</a>
+          <a href="#menu">Wine List</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="#">128 Rue de la Cuisine<br>75007 Paris, France</a>
+          <a href="tel:+33123456789">+33 1 23 45 67 89</a>
+          <a href="mailto:reservations@lamaison.fr">reservations@lamaison.fr</a>
+          <a href="#reservation">Make a Reservation</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 La Maison. All rights reserved. Crafted with passion in Paris.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== NAV SCROLL SHADOW =====
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 30);
+    });
+
+    // ===== HAMBURGER =====
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // ===== FADE-IN ON SCROLL =====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // ===== MENU TABS =====
+    const tabs = document.querySelectorAll('.menu-tab');
+    const categories = document.querySelectorAll('.menu-category');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        categories.forEach(c => c.classList.remove('active'));
+        document.getElementById(tab.dataset.category).classList.add('active');
+      });
+    });
+
+    // ===== LIGHTBOX =====
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => {
+        lightboxImg.src = item.dataset.img;
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // ===== RESERVATION FORM =====
+    document.getElementById('reservationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('.form-submit');
+      const origText = btn.textContent;
+      btn.textContent = 'Reservation Confirmed!';
+      btn.style.background = '#2d5016';
+      setTimeout(() => {
+        btn.textContent = origText;
+        btn.style.background = '';
+        this.reset();
+      }, 3000);
+    });
+
+    // ===== SET MIN DATE FOR RESERVATION =====
+    const dateInput = document.getElementById('resDate');
+    if (dateInput) {
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.setAttribute('min', today);
+    }
+  </script>
+</body>
+</html>
